@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Big D Gaming Keyboards (Beta)</title>
+<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+<h1>Big D Gaming Keyboards (Beta)</h1>
+
+<button onclick="checkout()">Buy Phantom 60% - $79.99</button>
+
+<script>
+const stripe = Stripe("pk_test_replace_with_your_publishable_key");
+
+async function checkout() {
+
+    const response = await fetch('/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            items: [{
+                name: "Phantom 60% RGB",
+                price: 79.99,
+                quantity: 1
+            }]
+        })
+    });
+
+    const session = await response.json();
+    stripe.redirectToCheckout({ sessionId: session.id });
+}
+</script>
+
+</body>
+</html>
